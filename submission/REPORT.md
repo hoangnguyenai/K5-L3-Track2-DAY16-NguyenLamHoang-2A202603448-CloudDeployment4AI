@@ -57,13 +57,3 @@ cleanup_ok lab=day16-2a202603448
     "DeletionDate": "2026-12-31T11:53:19.671000+07:00"
 }
 ```
-
-## Phần tự chọn hoặc lỗi còn gặp
-
-CP0 đã cài AWS CLI v2 và xác minh lệnh `aws --version`. Bản checkout Windows có xuống dòng CRLF khiến Bash trên WSL báo `set: pipefail: invalid option name`. Sau khi chuyển các script shell sang LF, cả 7 kiểm thử cleanup bằng mock chạy thành công trên WSL.
-
-Docker Engine ban đầu trả về `failed to connect to the docker API`. Sau khi khởi động lại Docker Desktop, `docker version` xác nhận Docker Engine 29.9.3 đang chạy. Image Linux amd64 build thành công trên máy. Kiểm tra cục bộ bằng key giữ chỗ và container tắt mạng cho kết quả `/healthz` là `status: ok` và `/version` trả đúng cấu hình thử.
-
-CP0 đã xác minh danh tính AWS qua `aws sts get-caller-identity` và kiểm tra cục bộ cấu hình `.env` có key LLM. Lượt thử ở `us-east-1` bị AWS từ chối quyền `secretsmanager:CreateSecret` do SCP. Kiểm tra chỉ đọc của cùng profile cho thấy Secrets Manager truy cập được tại `ap-southeast-2`. Lượt triển khai tiếp tục tại Region này. Giá trị key và các định danh tài khoản được giữ riêng.
-
-Docker trên Windows gặp `The stub received bad data.` khi lưu token đăng nhập ECR. Lượt deploy tiếp tục bằng cấu hình Docker tạm. Khi kiểm chứng API, cài đặt mã hóa mặc định của Python trên Windows khiến dòng phản hồi tiếng Việt gặp `UnicodeEncodeError`. Chạy lại `verify` với `PYTHONUTF8=1` đã lưu được đầy đủ kết quả.
