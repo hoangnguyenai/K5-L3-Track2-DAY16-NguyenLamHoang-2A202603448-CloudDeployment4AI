@@ -14,6 +14,11 @@
 
 ## Deploy và kiểm chứng API
 
+```text
+Successfully created/updated stack - day16-2a202603448
+Deployed v1 (sha256:72cf7a799c985be39f9c4bc64462573849f938b3a7fcfe7dc7403dd7661cb461). Run aws/lab.sh endpoint to get the task URL.
+```
+
 ECS service `chatbot` thuộc cluster `day16-2a202603448` có trạng thái `ACTIVE`, rollout `COMPLETED` và đang chạy 1/1 task tại `ap-southeast-2`. Digest trong bảng được đọc từ tag `v1` trên ECR.
 
 ```text
